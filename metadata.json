@@ -1,0 +1,6 @@
+{
+  "name": "Pasaporte 3D — Resumen Anual",
+  "description": "Editor interactivo de pasaporte físico en 3D para crear y exportar tu resumen anual editorial con texturas de cuero, páginas editables y pegatinas arrastrables.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

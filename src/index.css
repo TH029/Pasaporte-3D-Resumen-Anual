@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-condensed: 'Antonio', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #dce8de;
+    color: #18231b;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Studio sunlit green gridded desk */
+.studio-desk-bg {
+  background-color: #dbe8de;
+  background-image:
+    radial-gradient(ellipse 90% 60% at 32% 12%, rgba(255, 255, 245, 0.58) 0%, rgba(255, 255, 245, 0) 68%),
+    linear-gradient(155deg, rgba(16, 40, 26, 0.14) 0%, rgba(16, 40, 26, 0) 36%, rgba(16, 40, 26, 0.08) 100%),
+    linear-gradient(to right, rgba(24, 58, 38, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 58, 38, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Window blind shadow overlay across the upper studio table */
+.window-light-shadow {
+  background:
+    linear-gradient(
+      124deg,
+      rgba(12, 32, 20, 0.22) 0%,
+      rgba(12, 32, 20, 0.12) 14%,
+      rgba(255, 252, 238, 0.24) 22%,
+      rgba(255, 252, 238, 0.14) 38%,
+      rgba(12, 32, 20, 0.11) 48%,
+      rgba(255, 252, 238, 0.18) 58%,
+      rgba(12, 32, 20, 0.05) 75%,
+      transparent 100%
+    );
+  pointer-events: none;
+}
+
+/* 3D Passport Scene Helpers */
+.book-stage {
+  perspective: 2400px;
+  perspective-origin: 50% 48%;
+}
+
+.book-assembly {
+  transform-style: preserve-3d;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.book-sheet {
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.22, 0.85, 0.32, 1);
+  will-change: transform;
+}
+
+.book-sheet-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-sheet-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+/* Subtle paper grain & crease */
+.paper-grain {
+  background-image: radial-gradient(rgba(20, 20, 20, 0.035) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+.spine-crease-left {
+  background: linear-gradient(
+    to left,
+    rgba(0, 0, 0, 0.18) 0%,
+    rgba(0, 0, 0, 0.07) 14px,
+    rgba(255, 255, 255, 0.08) 22px,
+    transparent 44px
+  );
+}
+
+.spine-crease-right {
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.2) 0%,
+    rgba(0, 0, 0, 0.08) 14px,
+    rgba(255, 255, 255, 0.12) 22px,
+    transparent 44px
+  );
+}
+
+/* Debossed leather typography */
+.leather-deboss {
+  text-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16),
+    0 -1px 1px rgba(0, 0, 0, 0.65);
+}
+
+.leather-gold-foil {
+  background: linear-gradient(135deg, #f6e09d 0%, #d4af37 45%, #fff0ba 70%, #b68928 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+}
+
+/* Realistic paper-stuck 3D sticker shadow */
+.sticker-physical {
+  filter:
+    drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22))
+    drop-shadow(0 6px 8px rgba(0, 0, 0, 0.12));
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), filter 150ms ease;
+}
+
+.sticker-physical:hover {
+  filter:
+    drop-shadow(0 4px 4px rgba(0, 0, 0, 0.24))
+    drop-shadow(0 12px 16px rgba(0, 0, 0, 0.16));
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-assembly,
+  .book-sheet {
+    transition-duration: 120ms !important;
+  }
+}
